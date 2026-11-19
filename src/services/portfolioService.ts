@@ -119,7 +119,7 @@ export const portfolioService = {
   },
 
   // Utilitário para URL pública de imagens do Storage
-  getPublicMediaUrl(path: string | null): string | null {
+  getPublicMediaUrl(path: string | null | undefined): string | null {
     if (!path) return null;
     if (path.startsWith('http')) return path;
     const { data } = supabase.storage.from('portfolio-media').getPublicUrl(path);

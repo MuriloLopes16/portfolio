@@ -46,4 +46,12 @@ describe('Supabase Security and Data Integration (Fase 2)', () => {
 
     expect(error).toBeNull();
   });
+
+  it('guarantees that public service queries only published projects (drafts are private)', async () => {
+    const projects = await portfolioService.getPublishedProjects();
+    // Every project returned must strictly have status === 'published'
+    projects.forEach((proj) => {
+      expect(proj.status).toBe('published');
+    });
+  });
 });
