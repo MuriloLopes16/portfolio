@@ -312,3 +312,18 @@ SELECT
   'https://linkedin.com/in/murilolopes',
   'contato@exemplo.com'
 WHERE NOT EXISTS (SELECT 1 FROM public.site_settings);
+
+-- ==============================================================================
+-- 7. Concessão de Permissões (GRANTS)
+-- ==============================================================================
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT ON public.categories TO anon;
+GRANT SELECT ON public.projects TO anon;
+GRANT SELECT ON public.project_images TO anon;
+GRANT SELECT ON public.certificates TO anon;
+GRANT SELECT ON public.experiences TO anon;
+GRANT SELECT ON public.site_settings TO anon;
+GRANT INSERT ON public.page_views TO anon;
+GRANT ALL ON ALL TABLES IN SCHEMA public TO authenticated;
+GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO authenticated;
+GRANT ALL ON ALL ROUTINES IN SCHEMA public TO authenticated;
