@@ -1,13 +1,15 @@
 import React, { useEffect, useState, useMemo } from 'react';
-import { ArrowRight, Github, Linkedin, MessageSquare, FolderGit2 } from 'lucide-react';
+import { ArrowRight, Github, Linkedin, MessageSquare, FolderGit2, Award, Briefcase } from 'lucide-react';
 import { Button } from '../components/Button';
 import { CategoryFilter } from '../components/CategoryFilter';
 import { ProjectCard } from '../components/ProjectCard';
-import { ProjectCardSkeleton } from '../components/SkeletonLoader';
+import { CertificateCard } from '../components/CertificateCard';
+import { ExperienceItem } from '../components/ExperienceItem';
+import { ProjectCardSkeleton, Skeleton } from '../components/SkeletonLoader';
 import { EmptyState } from '../components/EmptyState';
 import { ErrorMessage } from '../components/ErrorMessage';
 import { portfolioService } from '../services/portfolioService';
-import type { Project, Category, SiteSettings } from '../types';
+import type { Project, Category, Certificate, Experience, SiteSettings } from '../types';
 
 // Tecnologias exibidas conforme CONTEXTO.md
 const CORE_TECHNOLOGIES = [
@@ -28,6 +30,8 @@ export const Home: React.FC = () => {
   const [settings, setSettings] = useState<SiteSettings | null>(null);
   const [categories, setCategories] = useState<Category[]>([]);
   const [projects, setProjects] = useState<Project[]>([]);
+  const [certificates, setCertificates] = useState<Certificate[]>([]);
+  const [experiences, setExperiences] = useState<Experience[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -37,15 +41,19 @@ export const Home: React.FC = () => {
     setError(null);
 
     try {
-      const [settingsData, categoriesData, projectsData] = await Promise.all([
+      const [settingsData, categoriesData, projectsData, certificatesData, experiencesData] = await Promise.all([
         portfolioService.getSiteSettings(),
         portfolioService.getCategories(),
         portfolioService.getPublishedProjects(),
+        portfolioService.getCertificates(),
+        portfolioService.getExperiences(),
       ]);
 
       setSettings(settingsData);
       setCategories(categoriesData);
       setProjects(projectsData);
+      setCertificates(certificatesData);
+      setExperiences(experiencesData);
 
       // Registrar métrica agregada anônima (sem coletar IP ou identificadores)
       portfolioService.recordPageView('home');
@@ -187,7 +195,69 @@ export const Home: React.FC = () => {
       </section>
 
       {/* =====================================================================
-          3. Bloco "Tecnologias"
+          3. Seção de Experiência Profissional
+          Renderizada apenas quando houver itens cadastrados no banco
+          ===================================================================== */}
+      {(isLoading || experiences.length > 0) && (
+        <section id="experiencias" className="space-y-8 scroll-mt-12">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 text-brand-400 text-sm font-semibold">
+              <Briefcase className="w-4 h-4" />
+              <span>Trajetória</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              Experiência Profissional
+            </h2>
+          </div>
+
+          {isLoading ? (
+            <div className="space-y-4">
+              <Skeleton className="h-24 w-full" />
+              <Skeleton className="h-24 w-full" />
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {experiences.map((exp) => (
+                <ExperienceItem key={exp.id} experience={exp} />
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* =====================================================================
+          4. Seção de Certificados & Especializações
+          Renderizada apenas quando houver itens cadastrados no banco
+          ===================================================================== */}
+      {(isLoading || certificates.length > 0) && (
+        <section id="certificados" className="space-y-8 scroll-mt-12">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 text-brand-400 text-sm font-semibold">
+              <Award className="w-4 h-4" />
+              <span>Qualificações</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              Certificados &amp; Especializações
+            </h2>
+          </div>
+
+          {isLoading ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <Skeleton className="h-28 w-full" />
+              <Skeleton className="h-28 w-full" />
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {certificates.map((cert) => (
+                <CertificateCard key={cert.id} certificate={cert} />
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* =====================================================================
+          5. Bloco "Tecnologias"
           Tags centralizadas com estilo grafite #2A2A2D e texto gelo #E6EBEF
           ===================================================================== */}
       <section className="py-10 border-t border-slate-800/80 space-y-6 text-center">
@@ -213,7 +283,7 @@ export const Home: React.FC = () => {
       </section>
 
       {/* =====================================================================
-          4. Bloco "Vamos conversar"
+          6. Bloco "Vamos conversar"
           Texto curto e botões LinkedIn e GitHub (zero exposição de e-mail)
           ===================================================================== */}
       <section
