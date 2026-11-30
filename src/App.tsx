@@ -13,6 +13,7 @@ import { AdminCategories } from './pages/admin/AdminCategories';
 import { AdminCertificates } from './pages/admin/AdminCertificates';
 import { AdminExperiences } from './pages/admin/AdminExperiences';
 import { AdminSettings } from './pages/admin/AdminSettings';
+import { AdminMetrics } from './pages/admin/AdminMetrics';
 import { NotFound } from './pages/NotFound';
 
 export const App: React.FC = () => {
@@ -45,7 +46,7 @@ export const App: React.FC = () => {
             <Route path="certificados" element={<AdminCertificates />} />
             <Route path="experiencias" element={<AdminExperiences />} />
             <Route path="configuracoes" element={<AdminSettings />} />
-            <Route path="metricas" element={<AdminDashboard />} />
+            <Route path="metricas" element={<AdminMetrics />} />
           </Route>
 
           {/* Catch-all */}
