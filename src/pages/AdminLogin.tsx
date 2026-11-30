@@ -3,8 +3,11 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { Shield, ArrowLeft, Lock, Mail, AlertCircle } from 'lucide-react';
 import { Button } from '../components/Button';
 import { useAuth } from '../contexts/AuthContext';
+import { useNoIndex } from '../hooks/useNoIndex';
 
 export const AdminLogin: React.FC = () => {
+  useNoIndex();
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);

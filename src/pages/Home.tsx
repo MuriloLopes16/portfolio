@@ -73,8 +73,8 @@ export const Home: React.FC = () => {
     'Projetos em dados, inteligência de negócios, desenvolvimento e automações focados em impacto real e arquitetura confiável.';
   
   // Regra 2 de CONTEXTO.md: "O botão 'Entrar em contato' leva ao perfil do LinkedIn, nunca a e-mail."
-  const linkedinUrl = settings?.linkedin_url || 'https://www.linkedin.com/in/SEU-PERFIL/';
-  const githubUrl = settings?.github_url || 'https://github.com/MuriloLopes16';
+  const linkedinUrl = settings?.linkedin_url || 'https://www.linkedin.com/in/murilo-de-alencar-lopes-55532524a/';
+  const githubUrl = settings?.github_url || 'https://github.com/MuriloLopes16?tab=repositories';
 
   return (
     <div className="space-y-24 py-4 max-w-5xl mx-auto">

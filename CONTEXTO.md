@@ -33,8 +33,8 @@ No início do `<script>`, entre os comentários `EDITE AQUI` e `fim da área de 
 
 ```js
 var PORTFOLIO={
- linkedin:'https://www.linkedin.com/in/SEU-PERFIL/',   // trocar pela URL real
- github:'https://github.com/MuriloLopes16',
+ linkedin:'https://www.linkedin.com/in/murilo-de-alencar-lopes-55532524a/',
+ github:'https://github.com/MuriloLopes16?tab=repositories',
  sections:[
   {name:'Dados', projects:[
     {title:'...', desc:'...', stack:'...', url:''}   // url vazio = sem botão "Ver projeto"

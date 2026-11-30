@@ -29,6 +29,10 @@
 - **Roteamento SPA no GitHub Pages:**
   - Geração automática de `dist/404.html` espelhando `dist/index.html` para permitir navegação direta e F5 em rotas internas (`/admin`, `/admin/login`, `/projetos/:slug`).
   - Configuração inteligente de base URL em [vite.config.ts](file:///C:/Users/Murilo/OneDrive/Área%20de%20Trabalho/Portifolio/vite.config.ts) compatível com o subcaminho do repositório (`/portfolio/`) e desenvolvimento local (`./`).
+- **Ajustes de Perfil e Segurança do Painel Admin:**
+  - Atualização dos links externos oficiais do GitHub (`https://github.com/MuriloLopes16?tab=repositories`) e LinkedIn (`https://www.linkedin.com/in/murilo-de-alencar-lopes-55532524a/`) em todos os componentes e dados de migração.
+  - Ocultação dos links de acesso ao Admin no rodapé e no cabeçalho público.
+  - Implementação de meta tag `<meta name="robots" content="noindex, nofollow">` nas rotas do Admin e criação de `public/admin.html` para acesso direto.
 
 ---
 

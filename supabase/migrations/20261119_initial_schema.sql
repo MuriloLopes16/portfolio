@@ -308,8 +308,8 @@ SELECT
   'Murilo de Alencar Lopes',
   'Engenheiro de Software & Desenvolvedor Full Stack',
   'Desenvolvedor com foco em soluções modernas, arquitetura web robusta e interfaces acessíveis.',
-  'https://github.com/murilolopes',
-  'https://linkedin.com/in/murilolopes',
+  'https://github.com/MuriloLopes16?tab=repositories',
+  'https://www.linkedin.com/in/murilo-de-alencar-lopes-55532524a/',
   'contato@exemplo.com'
 WHERE NOT EXISTS (SELECT 1 FROM public.site_settings);
 

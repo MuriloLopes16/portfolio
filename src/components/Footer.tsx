@@ -1,6 +1,5 @@
 import React from 'react';
-import { Github, Linkedin, Shield } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Github, Linkedin } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
@@ -16,7 +15,7 @@ export const Footer: React.FC = () => {
 
         <div className="flex items-center gap-4">
           <a
-            href="https://github.com/MuriloLopes16"
+            href="https://github.com/MuriloLopes16?tab=repositories"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors"
@@ -27,7 +26,7 @@ export const Footer: React.FC = () => {
           </a>
 
           <a
-            href="https://www.linkedin.com"
+            href="https://www.linkedin.com/in/murilo-de-alencar-lopes-55532524a/"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors"
@@ -36,15 +35,6 @@ export const Footer: React.FC = () => {
             <Linkedin className="w-4 h-4" />
             <span>LinkedIn</span>
           </a>
-
-          <Link
-            to="/admin"
-            className="flex items-center gap-1 text-[11px] text-slate-500 hover:text-slate-300 ml-2 transition-colors"
-            title="Acesso Administrativo"
-          >
-            <Shield className="w-3.5 h-3.5" />
-            <span>Admin</span>
-          </Link>
         </div>
       </div>
     </footer>

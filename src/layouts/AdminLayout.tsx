@@ -13,8 +13,11 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
+import { useNoIndex } from '../hooks/useNoIndex';
 
 export const AdminLayout: React.FC = () => {
+  useNoIndex();
+
   const { user, signOut } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
