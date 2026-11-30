@@ -6,7 +6,20 @@ export default {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+      },
       colors: {
+        pastel: {
+          1: '#D2EBD4', // Verde pastel
+          2: '#FCD7D7', // Pêssego pastel
+          3: '#D4EDF9', // Azul pastel
+          4: '#E4DBF5', // Lilás pastel
+          5: '#FCEEB5', // Amarelo pastel
+        },
+        ink: '#1F1F1D',
+        graphite: '#2A2A2D',
+        ice: '#E6EBEF',
         brand: {
           50: '#f0f9ff',
           100: '#e0f2fe',
